@@ -1,0 +1,11 @@
+# Never commit personal location history
+Timeline*.json
+timeline*.json
+location-history*.json
+Records.json
+Semantic Location History/
+Takeout*/
+*.zip
+*.mp4
+node_modules/
+.DS_Store
