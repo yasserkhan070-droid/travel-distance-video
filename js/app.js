@@ -5,6 +5,7 @@ import { Stage, FORMATS } from './draw.js';
 import { exportVideo, canExport, fitMusic } from './export.js';
 import { demoFile } from './demo.js';
 import { ICONS } from './icons.js';
+import { countVisit, countStart, countMade, showTally } from './stats.js';
 
 const $ = id => document.getElementById(id);
 const stage = new Stage($('view'));
@@ -93,13 +94,14 @@ async function getMusic() {
 }
 async function make() {
   if (!story || busy) return; setPlaying(false); clearDone(); const ac = busy = new AbortController(), t0 = performance.now();
-  $('make').disabled = true; $('stop').hidden = false; $('bar').hidden = false; $('bar').value = 0; say('makeNote', 'Getting ready.');
+  $('make').disabled = true; $('stop').hidden = false; $('bar').hidden = false; $('bar').value = 0; say('makeNote', 'Getting ready.'); countStart();
   try {
     let music = null; try { music = await getMusic(); } catch (e) { console.error(e); say('makeNote', 'That music file could not be read, so the video will be silent.'); }
     const r = await exportVideo({ stage, seconds: story.seconds, music, signal: ac.signal, onProgress: p => {
       $('bar').value = p; time = p * story.seconds; show(); if (p > .03 && p < 1) { const left = (performance.now() - t0) / p * (1 - p) / 1000; say('makeNote', `Making your video, ${Math.round(p * 100)}% done. About ${left > 90 ? Math.round(left / 60) + ' minutes' : Math.max(5, Math.round(left / 5) * 5) + ' seconds'} left. Keep this tab in front.`); }
     } });
     const a = $('save'); a.href = URL.createObjectURL(r.blob); a.download = `travel-video-${($('title').value || 'mine').replace(/[^\p{L}\p{N}]+/gu, '-').toLowerCase()}.mp4`; a.hidden = false;
+    countMade();
     window.lastExport = { size: r.blob.size, codec: r.codec, sound: r.sound, missingMap: r.missingMap, took: (performance.now() - t0) / 1000 };
     say('makeNote', `Your video is ready, ${(r.blob.size / 1e6).toFixed(0)} MB.` + (music && !r.sound ? ' This browser could not add the music.' : '') + (r.missingMap > 5 ? ' Parts of the map did not load, so check it before posting.' : '')); a.focus();
   } catch (e) { if (e.name === 'AbortError') say('makeNote', 'Stopped. Nothing was saved.'); else { console.error(e); say('makeNote', e.message, true); } }
@@ -124,4 +126,5 @@ $('make').onclick = make; $('stop').onclick = () => busy?.abort();
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setPlaying(true);
   } catch (e) { console.error(e); veil(''); say('status', 'The page could not finish loading. Check your connection and reload.', true); }
 })();
+showTally($('tally'), $('countNote')); countVisit();
 window.app = { stage, get story() { return story; }, make };
