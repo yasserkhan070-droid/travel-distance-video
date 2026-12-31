@@ -25,6 +25,12 @@ main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 620px); ga
 .sign li svg { width: 26px; height: 26px; fill: #fff; }
 .sign li span:last-child { font-variant-numeric: tabular-nums; }
 
+.sign .tally { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0 0 18px; font-weight: 700; font-size: 18px; line-height: 1.2; }
+/* the visitor count turns like a car's odometer */
+.odo { display: inline-flex; gap: 2px; padding: 4px; background: #101a1f; border-radius: 6px; }
+.odo i { font-style: normal; font-weight: 800; font-size: 26px; line-height: 1; min-width: 23px; padding: 7px 0 3px; text-align: center; color: #fff; background: linear-gradient(#2b363c 49%, #1d272c 51%); border-radius: 3px; }
+.odo i:last-child { background: linear-gradient(#fff 49%, #e4e4e0 51%); color: #17212a; }
+
 /* the steps sit along a road with an amber centre line */
 .road { list-style: none; counter-reset: s; margin: 0; padding: 34px 0 10px 76px; position: relative; }
 .road::before { content: ""; position: absolute; left: 14px; top: 0; bottom: 0; width: 34px; background: linear-gradient(var(--line) 60%, transparent 0) center top / 4px 34px repeat-y, var(--road); }

@@ -6,6 +6,15 @@
 <title>Travel Distance Video: turn your Google Timeline into a map video</title>
 <meta name="description" content="Free tool that turns your Google Maps Timeline into an animated travel video. Your file stays on your device.">
 <meta name="theme-color" content="#00603a">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yasserkhan070-droid.github.io/travel-distance-video/">
+<meta property="og:title" content="See how far you travelled">
+<meta property="og:description" content="Turn your Google Maps Timeline into an animated map video. Free, and your file stays on your device.">
+<meta property="og:image" content="https://yasserkhan070-droid.github.io/travel-distance-video/docs/cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A green road sign reading See how far you travelled, beside frames of an animated travel map video">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="vendor/maplibre-gl.css">
 <link rel="stylesheet" href="style.css">
@@ -26,6 +35,7 @@
 
   <div class="side">
     <header class="sign">
+      <p class="tally" id="tally" hidden></p>
       <h1>See how far you travelled</h1>
       <p>Turn your Google Maps Timeline into a map video, with every trip, town and country you reached.</p>
       <ul id="signRows" aria-label="Distances in the current preview"></ul>
@@ -85,6 +95,7 @@
     <footer>
       <p>Free and open source. <a id="repo" href="https://github.com/yasserkhan070-droid/travel-distance-video">Code and help on GitHub</a></p>
       <p>Your file never leaves this device. To draw the map, your browser loads map tiles for the areas you travelled in, so the map services can see which areas were loaded, but not your routes or dates.</p>
+      <p id="countNote" hidden>Visits to this page and finished videos are counted with <a href="https://www.goatcounter.com/privacy">GoatCounter</a>, without cookies. Nothing from your Timeline file is included.</p>
       <p>Satellite: <a href="https://s2maps.eu">Sentinel-2 cloudless</a> by <a href="https://eox.at">EOX IT Services GmbH</a> (contains modified Copernicus Sentinel data 2016 and 2017). Roads and rivers: <a href="https://openfreemap.org">OpenFreeMap</a>, <a href="https://www.openmaptiles.org">© OpenMapTiles</a>, data from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>. Countries: <a href="https://www.naturalearthdata.com">Natural Earth</a>. Towns: <a href="https://www.geonames.org">GeoNames</a>. Borders follow these sources and are not a political statement. Not connected to Google.</p>
     </footer>
   </div>
