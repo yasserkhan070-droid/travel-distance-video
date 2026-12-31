@@ -2,11 +2,12 @@
 @font-face { font-family: Overpass; src: url(assets/overpass-latin-wght-normal.woff2) format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
 :root { --sign: #00603a; --road: #3b4248; --line: #ffb52e; --paper: #dfe5e4; --ink: #17212a; --soft: #4a5862; --field: #fff; --blue: #0a5fb4; }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.45 Overpass, "Segoe UI", system-ui, sans-serif; overflow-x: hidden; }
 main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 620px); gap: clamp(24px, 4vw, 72px); max-width: 1280px; margin: 0 auto; padding: 28px clamp(16px, 4vw, 48px) 60px; }
 .screen { position: sticky; top: 28px; align-self: start; display: grid; gap: 12px; justify-items: center; }
-.frame { position: relative; height: min(calc(100vh - 130px), 860px); aspect-ratio: 9 / 16; background: #101a30; border-radius: 10px; overflow: hidden; max-width: 100%; }
-.frame.wide { aspect-ratio: 16 / 9; height: auto; width: 100%; }
+.frame { position: relative; width: min(100%, calc((100vh - 130px) * .5625), 484px); aspect-ratio: 9 / 16; background: #101a30; border-radius: 10px; overflow: hidden; }
+.frame.wide { aspect-ratio: 16 / 9; width: 100%; }
 .frame canvas { width: 100%; height: 100%; display: block; }
 .veil { position: absolute; inset: auto 0 45%; margin: 0; text-align: center; color: #fff; font-weight: 700; font-size: 20px; }
 .veil:empty { display: none; }
@@ -47,6 +48,7 @@ main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 620px); ga
 details { margin-top: 12px; }
 summary { cursor: pointer; font-weight: 700; color: var(--blue); }
 details p { margin: 10px 0 0; max-width: 60ch; }
+details .grid { margin-top: 14px; }
 .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; }
 .grid label { display: grid; gap: 4px; font-weight: 600; font-size: 16px; align-content: start; min-width: 0; }
 .grid .wide, .years { grid-column: 1 / -1; }
@@ -68,6 +70,6 @@ footer a { color: var(--blue); }
   main { grid-template-columns: minmax(0, 1fr); padding-top: 16px; }
   .side { order: -1; display: contents; }
   .sign { order: 0; } .screen { order: 1; position: static; } .road { order: 2; } footer { order: 3; }
-  .frame { height: min(76vh, 700px); }
+  .frame { width: min(100%, 43vh, 394px); }
 }
 @media (max-width: 460px) { .road { padding-left: 58px; } .road::before { left: 6px; width: 28px; } .road > li::before { left: -59px; width: 42px; height: 42px; } .grid { grid-template-columns: minmax(0, 1fr); } .sign { padding: 26px 22px 22px; } .sign li { font-size: 20px; } }
