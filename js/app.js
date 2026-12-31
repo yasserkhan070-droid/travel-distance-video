@@ -46,7 +46,7 @@ async function refresh() {
     if (!canExport()) say('makeNote', 'This browser can show the preview but cannot make the video file. Open this page in Chrome or Edge on a computer.', true);
     if (!isDemo) say('status', `Found ${story.trips.toLocaleString('en')} trips and ${story.places.length} places in ${story.countries.length || 'no'} ${story.countries.length === 1 ? 'country' : 'countries'}. Press play to watch.`);
     await stage.settle(time, 4000); if (me === run && !busy) { stage.draw(time, { steady: true }); show(); }
-  } catch (e) { if (me !== run) return; console.error(e); veil(''); say('status', e.message, true); }
+  } catch (e) { if (me !== run) return; console.error(e); veil(''); say('status', /WebGL/i.test(e.message) ? 'This browser cannot draw the map because its graphics support is off. Turn on hardware acceleration in the browser settings, or open this page in Chrome or Edge on another computer.' : e.message, true); }
 }
 
 function nameEditor() {

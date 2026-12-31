@@ -43,6 +43,7 @@ function cityFinder(cities) {
       const s = Math.sqrt(c[3] + 5) / Math.pow(d + 3, 1.5);
       if (s > bs) bs = s, best = c;
     }
+    if (best && km(la, lo, best[1], best[2]) > 16) return ['Near ' + best[0], ...best.slice(1)];
     return best;
   };
 }
@@ -190,7 +191,7 @@ export function buildStory(data, world, o) {
     const la = p.sla / p.mins, lo = p.slo / p.mins, near = km(la, lo, p.la, p.lo) < 6;
     return { was: p.name, name: rename(p.name), la: near ? p.la : la, lo: near ? p.lo : lo, mins: p.mins, t: p.t, pop: p.pop };
   }).sort((a, b) => b.mins - a.mins);
-  const placeList = allPlaces.filter(p => p.name);
+  const placeList = allPlaces.filter(p => p.name && !(p.name.startsWith('Near ') && p.mins < 600));
   const placeAt = (la, lo) => { const n = cityOf(la, lo)?.[0]; return n && rename(n); };
 
   // --- phases ---
