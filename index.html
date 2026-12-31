@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Travel Distance Video: turn your Google Timeline into a map video</title>
+<meta name="description" content="Free tool that turns your Google Maps Timeline into an animated travel video. Your file stays on your device.">
+<meta name="theme-color" content="#00603a">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section class="screen" aria-label="Video preview">
+    <div class="frame" id="frame">
+      <canvas id="view" width="1080" height="1920" role="img" aria-label="Preview of the travel video"></canvas>
+      <p class="veil" id="veil">Loading the map</p>
+    </div>
+    <div class="player">
+      <button id="play" type="button" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="playIcon" d="M7 4v16l13-8z"/></svg></button>
+      <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position in the video">
+      <output id="clock">0:00</output>
+    </div>
+  </section>
+
+  <div class="side">
+    <header class="sign">
+      <h1>See how far you travelled</h1>
+      <p>Turn your Google Maps Timeline into a map video, with every trip, town and country you reached.</p>
+      <ul id="signRows" aria-label="Distances in the current preview"></ul>
+    </header>
+
+    <ol class="road">
+      <li>
+        <h2>Add your Timeline file</h2>
+        <label class="drop" id="drop">
+          <input id="file" type="file" accept=".json,application/json" multiple>
+          <span class="btn">Choose file</span>
+          <span id="dropText">or drop it here. It is usually called Timeline.json.</span>
+        </label>
+        <p class="note" id="status" role="status">You are watching a made-up traveller. Add your file to see your own year.</p>
+        <p class="note strong">Your file is read on this device and never uploaded.</p>
+        <details>
+          <summary>How to get the file from your phone</summary>
+          <p><b>Android:</b> open the phone's Settings, then Location, Location services, Timeline, and tap Export Timeline data.</p>
+          <p><b>iPhone:</b> open Google Maps, tap your profile picture, then Settings, Personal content, and tap Export Timeline data.</p>
+          <p>Names can differ a little between phones. Send the file to this computer, then choose it above. If Timeline was switched off, there is no history to export.</p>
+        </details>
+      </li>
+
+      <li>
+        <h2>Set up the video</h2>
+        <div class="grid">
+          <label>From <input id="from" type="date"></label>
+          <label>To <input id="to" type="date"></label>
+          <div class="years" id="years" role="group" aria-label="Years in your file"></div>
+          <label class="wide">Big title <input id="title" type="text" maxlength="24"></label>
+          <label class="wide">Line under it <input id="subtitle" type="text" maxlength="48" value="Every kilometre I travelled"></label>
+          <label>Shape <select id="format"><option value="tall">Tall 9:16, for Reels, Shorts, TikTok</option><option value="wide">Wide 16:9, for YouTube, TV</option></select></label>
+          <label>Length <select id="seconds"><option value="30">30 seconds</option><option value="45">45 seconds</option><option value="60" selected>1 minute</option><option value="73">1 minute 13</option><option value="90">1 minute 30</option></select></label>
+          <label>Map <select id="look"><option value="satellite">Satellite</option><option value="dark">Dark</option></select></label>
+          <label>Route colours <select id="colorBy"><option value="trip">A colour for each destination</option><option value="mode">A colour for each transport</option></select></label>
+          <label>Distances <select id="units"><option value="km">Kilometres</option><option value="mi">Miles</option></select></label>
+          <label>Music <select id="music"><option value="builtin">Built-in track</option><option value="own">My own file</option><option value="none">No music</option></select></label>
+          <input id="ownMusic" type="file" accept="audio/*" hidden>
+        </div>
+        <details id="names" hidden><summary>Correct the place names</summary><p>Names come from a public list of towns, so a few may be off. Change any of them, or clear a box to leave that place out.</p><div class="grid" id="nameList"></div></details>
+        <label class="check"><input id="hide" type="checkbox" checked> <span>Hide my routes near home and work <small>Recommended if you will post the video.</small></span></label>
+        <label class="check"><input id="rick" type="checkbox"> <span>Show short, slow car rides as rickshaw <small>Google has no rickshaw type, so this is an estimate: rides up to 4 km, slower than 14 km/h.</small></span></label>
+      </li>
+
+      <li>
+        <h2>Make the video</h2>
+        <div class="make">
+          <button class="go" id="make" type="button" disabled>Make video</button>
+          <button class="plain" id="stop" type="button" hidden>Stop</button>
+          <a class="go save" id="save" hidden download="travel-video.mp4">Save video</a>
+        </div>
+        <progress id="bar" max="1" value="0" hidden></progress>
+        <p class="note" id="makeNote" role="status">Works best in Chrome or Edge on a computer. Keep this tab open and in front while it works.</p>
+      </li>
+    </ol>
+
+    <footer>
+      <p>Free and open source. <a id="repo" href="https://github.com/yasserkhan070-droid/travel-distance-video">Code and help on GitHub</a></p>
+      <p>Your file never leaves this device. To draw the map, your browser loads map tiles for the areas you travelled in, so the map services can see which areas were loaded, but not your routes or dates.</p>
+      <p>Satellite: <a href="https://s2maps.eu">Sentinel-2 cloudless</a> by <a href="https://eox.at">EOX IT Services GmbH</a> (contains modified Copernicus Sentinel data 2016 and 2017). Roads and rivers: <a href="https://openfreemap.org">OpenFreeMap</a>, <a href="https://www.openmaptiles.org">© OpenMapTiles</a>, data from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>. Countries: <a href="https://www.naturalearthdata.com">Natural Earth</a>. Towns: <a href="https://www.geonames.org">GeoNames</a>. Borders follow these sources and are not a political statement. Not connected to Google.</p>
+    </footer>
+  </div>
+</main>
+<script type="module" src="js/app.js"></script>
+<noscript><p style="padding:2rem">This page needs JavaScript to read your file and draw the video.</p></noscript>
+</body>
+</html>
