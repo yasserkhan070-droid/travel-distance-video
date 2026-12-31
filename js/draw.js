@@ -172,11 +172,12 @@ export class Stage {
     ctx.save(); world();
     const veil = new Path2D(); const far = UNIT * 4; veil.rect(-far, -far, far * 2, far * 2);
     for (const { q, a } of lit) if (a > .5) veil.addPath(q.path);
-    ctx.fillStyle = 'rgba(8,12,34,.52)'; ctx.fill(veil, 'evenodd');
-    const close = clamp((Math.log2(c.s / 512) - 6.2) / 1.6, 0, 1);
-    for (const { q, a } of lit) if (a > .01) {
-      ctx.globalAlpha = a * (.24 - .13 * close); ctx.fillStyle = q.color; ctx.fill(q.path, 'evenodd');
-      ctx.globalAlpha = a * .95 * (1 - close * .75); ctx.strokeStyle = q.color; ctx.lineWidth = px(3); ctx.lineJoin = 'round'; ctx.stroke(q.path);
+    const zoom = Math.log2(c.s / 512), close = clamp((zoom - 6.2) / 1.6, 0, 1), near = 1 - clamp((zoom - 7.4) / 1, 0, 1);
+    // outlines are too coarse for a close-up, so they fade out there and the real border line takes over
+    if (near > .01) { ctx.fillStyle = `rgba(8,12,34,${.52 * near})`; ctx.fill(veil, 'evenodd'); }
+    for (const { q, a } of lit) if (a * near > .01) {
+      ctx.globalAlpha = a * near * (.24 - .13 * close); ctx.fillStyle = q.color; ctx.fill(q.path, 'evenodd');
+      ctx.globalAlpha = a * near * .95 * (1 - close * .75); ctx.strokeStyle = q.color; ctx.lineWidth = px(3); ctx.lineJoin = 'round'; ctx.stroke(q.path);
     }
     ctx.restore();
 
